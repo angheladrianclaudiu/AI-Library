@@ -1493,3 +1493,57 @@ catch that; reading the rendered sentence does.
   the comparison is to Mythos 5.
 - stealing-reasoning-traces: 68.4% is now stated as the answer-only baseline. The old wording
   implied this but did not say it.
+
+## Session 19: plain-English style pass, second batch (no new ingest)
+
+Same method as session 18, on the next three worst pages:
+
+| page | em-dashes per 1k words, before → after | average sentence, before → after |
+|---|---|---|
+| deputydev-productivity-study | 16.9 → 0 | 33.4 → 16.3 words |
+| synthid-text-watermarking | 14.5 → 0 | 35.3 → 18.1 words |
+| llm-field-guide | 12.7 → 0.3 | 19.0 → 16.1 words |
+
+**Two pages had no builder script, and the recovery tool could not round-trip either one.**
+
+- `llm-field-guide`: its custom colophon and its page-scoped `fieldguide.js` were dropped.
+- `synthid`: a tagless In-short paragraph with raw apostrophes was recovered as a bare string,
+  and make_page then escaped it.
+
+`recover_content_json.py` now handles both. For a page with no builder, the workflow that
+worked: recover, freeze a copy of the JSON, write the rewrite as a script over the frozen copy,
+and lift tables, figures and equations by regex instead of retyping them.
+
+**New ways meaning drifted. These come on top of session 18's qualifier and attribution
+splits:**
+
+- **Splitting a conditional can make it a fact.** "If the distribution is nearly certain…" became
+  "Sometimes the distribution is nearly certain". The subagent caught it.
+- **An em-dash aside often hides who is claiming something.** When the sentence is split, the
+  writer has to pick an owner. In "the authors note X — removal isn't free", the second part was
+  the page's own inference, and the rewrite gave it to the authors. Reverted.
+- **Prose turned into a list breaks pointers.** "The 62% just described" stopped pointing at
+  the right thing once the 62% moved into a list item.
+- **Splitting exposes sentences that were already confused.** "Sliced by seniority rather than
+  relabelled as 'Overall'" did not parse. A rewrite has to choose a meaning, so report it as a
+  reinterpretation, not a rewording.
+
+**Measuring:**
+
+- Use `\d+(?:,\d{3})*(?:\.\d+)?` for the number diff. The naive `\d[\d,]*` reports false removals
+  when punctuation moves.
+- Leave tables out of the sentence-length count.
+- On a widget page, some dashes are data: readout placeholders, textarea defaults the script
+  reads, and the prompt format an example teaches. That is why the field guide still scores
+  about 4.6 on a whole-page count. Its prose is at 0.3.
+
+**Parallel subagents share the scratchpad.** One agent overwrote another's generic
+`metrics.py`. Name every scratch file with the page slug.
+
+**Unresolved:**
+
+- llm-field-guide: a callout says the KV bill grows "with the square of the conversation's
+  length", but its own fixed-window example grows linearly with turns. This was already on the
+  page.
+- deputydev: "genuinely helpful" was trimmed to "helpful". If that is the survey item's own
+  wording, it should go back.

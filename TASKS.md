@@ -272,10 +272,11 @@ source that caused it.
 
 - [ ] **`recover_content_json.py` can't round-trip `12-factor-agents`.** That page numbers its
       sections from 00 and make_page numbers from 01. This was already failing before session 19.
-- [ ] **Style-pass the remaining pages.** Session 18 de-slopped three pages. Still at about
-      11–17 em-dashes per 1000 words: `deputydev-productivity-study` (33-word average
-      sentence), `synthid-text-watermarking` (32), `llm-field-guide`, `context-engineering-survey`,
-      `situational-awareness`, `slopcodebench`. Leave out `12-factor-agents`; it is a reproduction.
+- [ ] **Style-pass the remaining pages.** Sessions 18–19 rewrote six pages. Still at about 11–12
+      em-dashes per 1000 words: `context-engineering-survey`, `situational-awareness`,
+      `slopcodebench`. Leave out `12-factor-agents`; it is a reproduction.
+- [ ] **Check the session 19 open points:** the field guide's "square of the conversation's
+      length" KV claim, and DeputyDev's "genuinely helpful" survey wording.
 - [ ] **`make_page.py` should warn when `added` is missing** for a slug already in
       `library.json`. Today it silently stamps today's date on the page (session 18). The
       deputydev builder had the same gap and was pinned in session 19.
