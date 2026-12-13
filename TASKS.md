@@ -270,6 +270,17 @@ source that caused it.
 
 ## Process
 
+- [ ] **Style-pass the remaining pages.** Session 18 de-slopped three pages. Still at about
+      11–17 em-dashes per 1000 words: `deputydev-productivity-study` (33-word average
+      sentence), `synthid-text-watermarking` (32), `llm-field-guide`, `context-engineering-survey`,
+      `situational-awareness`, `slopcodebench`. Leave out `12-factor-agents`; it is a reproduction.
+- [ ] **`make_page.py` should warn when `added` is missing** for a slug already in
+      `library.json`. Today it silently stamps today's date on the page (session 18).
+- [ ] **The Chromium path is stale.** CLAUDE.md says chromium-1194. The container has
+      chromium-1243, and `verify_page.py`'s default lookup fails without
+      `AI_LIBRARY_CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- [ ] **Check against the source:** the Fable/Mythos "four months earlier" vs "three months later"
+      contradiction, and opus-5's "more condescending than its predecessor" (see session 18).
 - [x] **`assets/scripts/` is now a documented convention.** Session 9 committed
       `assets/scripts/claude-opus-5-system-card.build_content.py` — a per-resource Python
       script that regenerates the gitignored content JSON, so the page can be reproduced
