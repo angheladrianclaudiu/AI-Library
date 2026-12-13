@@ -1435,3 +1435,61 @@ still untested territory this session didn't need to enter.
   detected title produces an unwieldy default (`intuition-to-evidence-measuring-ais-true...`
   → `deputydev-productivity-study`) — simpler than renaming the text/figures JSON and the
   images directory by hand after the fact.
+
+## Session 18 — plain-English style pass on three published pages (no new ingest)
+
+The owner said the pages read as AI slop. Three pages were picked by measuring them, not by
+eye: em-dashes per 1000 words, average sentence length, and a list of stock phrases. They were
+`claude-opus-5-system-card`, `claude-fable-5-mythos-5-system-card` and
+`stealing-reasoning-traces`. Each page went to its own subagent, which edited only that page's
+builder script. Target reader: technical but busy.
+
+| page | em-dashes per 1k words, before → after | average sentence, before → after |
+|---|---|---|
+| opus-5 system card | 16.8 → 0.2 | 33.6 → 15.3 words |
+| fable/mythos system card | 16.6 → 0 | 35.4 → 16.3 words |
+| stealing-reasoning-traces | 16.5 → 0 | 32.9 → 17.2 words |
+
+**Most em-dashes were doing one of three jobs.** The fix depends on which:
+
+- An inline definition: move it into parentheses or its own sentence.
+- An aside: make it its own sentence.
+- A reveal: state it plainly.
+
+These splits alone roughly halved average sentence length. Word count fell only 3–6%, so the
+pages were long because of how the sentences were built, not because of extra material.
+
+**Diff every number mechanically.** Take the multiset of numbers in the content JSON before and
+after the rewrite and diff them. That turns "compress wording, not content" into something you
+can check.
+
+**Splitting a sentence is where fidelity drifts.** The number diff passed, and meaning still
+moved in two places that the parent agent caught and reverted:
+
+- "Almost never *over*-refuses a legitimate dual-use request (99.64%)" became "almost never
+  refuses… (99.64% handled)". That changes what the number measures.
+- In "UK AISI concluded X, but Y", Y became a separate sentence with no attribution.
+
+Re-read every sentence whose qualifier or attribution sat across the split point.
+
+**Builders that omit `added` do not reproduce their page.** `make_page.py` falls back to today's
+date, so a rebuild re-dates the colophon and `library.json`. Both system-card builders now pin
+`added`. Running "rebuild before editing, confirm the diff is empty" caught this; keep that step.
+
+**Debris left by line-replacement fixes.** An earlier review swapped "more often" for "at times"
+on the opus-5 page and left both phrases in one sentence. A review of the diff alone doesn't
+catch that; reading the rendered sentence does.
+
+**Long runs of separate measurements read better as bullets.** Two results paragraphs chained
+4–5 unrelated findings with semicolons and dashes. Each became a list with one finding per item.
+"Prose over bullets" applies to arguments, not to a run of independent numbers.
+
+**Unresolved without the source:**
+
+- Fable/Mythos: the body says Mythos Preview came "four months earlier", but the Figure 2.3.5.A
+  caption says "three months later". This contradiction was already on the page before this
+  session.
+- Opus-5: "more condescending than its predecessor" may contradict the alignment section, where
+  the comparison is to Mythos 5.
+- stealing-reasoning-traces: 68.4% is now stated as the answer-only baseline. The old wording
+  implied this but did not say it.
