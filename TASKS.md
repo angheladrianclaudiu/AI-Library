@@ -160,7 +160,7 @@ source that caused it.
 
 ## Site and HTML
 
-- [ ] **`slopcodebench` has a fully populated bibliography with zero inline citations
+- [x] **`slopcodebench` has a fully populated bibliography with zero inline citations
       pointing to it.** Five entries (`r1`–`r5`: the paper itself, the benchmark's own
       data/code release, McCabe's complexity measure, SWE-bench, and Ward Cunningham's
       technical-debt paper) and not one `class="cit"` link anywhere in the body — the exact
@@ -225,7 +225,7 @@ source that caused it.
       `figcaption`, or add a `verify_page.py` assertion that checks computed styles for every
       instance of each scoped class against a plain control element, the way session 9's
       review caught these.
-- [ ] **SlopCodeBench's bibliography is uncited.** `verify_page.py` reports all five entries
+- [x] **SlopCodeBench's bibliography is uncited.** `verify_page.py` reports all five entries
       (`r1`–`r5`) as cited by nothing: the page carries no `class="cit"` markers at all, so
       its Sources section reads as a further-reading list rather than an apparatus. Either
       wire the claims to it or rename the section to say what it is. Blocked on the
@@ -272,9 +272,14 @@ source that caused it.
 
 - [ ] **`recover_content_json.py` can't round-trip `12-factor-agents`.** That page numbers its
       sections from 00 and make_page numbers from 01. This was already failing before session 19.
-- [ ] **Style-pass the remaining pages.** Sessions 18–19 rewrote six pages. Still at about 11–12
-      em-dashes per 1000 words: `context-engineering-survey`, `situational-awareness`,
-      `slopcodebench`. Leave out `12-factor-agents`; it is a reproduction.
+- [ ] **Style-pass the last page.** Sessions 18–20 rewrote eight pages. Only `situational-awareness`
+      is left, at about 11.5 em-dashes per 1000 words. The owner chose to skip it in session 20.
+      Leave out `12-factor-agents`; it is a reproduction.
+- [ ] **Session 20 open points on slopcodebench, all already on the page before the rewrite:**
+      - Agent erosion rises in "80%" of trajectories in one place and "79%" in another.
+      - "Halving erosion" goes further than the earlier "lowered initial erosion".
+      - The `dag_execution` sentence says the package structure, not the configuration,
+        "finished 12 points ahead".
 - [ ] **Check the session 19 open points:** the field guide's "square of the conversation's
       length" KV claim, and DeputyDev's "genuinely helpful" survey wording.
 - [ ] **`make_page.py` should warn when `added` is missing** for a slug already in
