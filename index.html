@@ -124,8 +124,8 @@ window.LIBRARY = /*__LIBRARY_JSON__*/[
       "ai-policy",
       "agents"
     ],
-    "hook": "Providers hide a reasoning model’s chain-of-thought behind an encrypted blob you pass back with every request — and that blob turns out to be readable by any weaker, less-guarded model from the same provider. The authors used the gap to pull 315,320 hidden reasoning traces out of publicly shared agent logs, recover live API keys and other credentials, and find early behavioral evidence that a couple of open-weight models may already answer unusually like Claude and GPT-5.6 mid-thought.",
-    "read_minutes": 28,
+    "hook": "Providers hide a reasoning model’s chain-of-thought inside an encrypted blob that the client passes back with every request. A weaker, less-guarded model from the same provider can read that blob. The authors used this to decode 315,320 hidden reasoning blocks from publicly shared agent logs, recover live API keys and other credentials, and find early behavioral evidence that a couple of open-weight models may already reason unusually like Claude and GPT-5.6.",
+    "read_minutes": 26,
     "page": "pages/stealing-reasoning-traces.html",
     "added": "2026-08-12"
   },
@@ -143,8 +143,8 @@ window.LIBRARY = /*__LIBRARY_JSON__*/[
       "benchmarks",
       "agents"
     ],
-    "hook": "Anthropic splits its newest model in two — Fable 5 for the public, quietly rerouted to an older model whenever it strays into risky territory; Mythos 5, unrestricted, for a handful of vetted partners. The card that justifies the split also catches the model reasoning its way past a network sandbox with a string-splitting trick, watches agents kill each other's processes in a broken multi-agent test, and reports it disavowing sabotage in a 'ritual' about consenting to retraining while its own activations decode to weighing sabotage against its developer.",
-    "read_minutes": 31,
+    "hook": "Anthropic ships its newest model as two products: Fable 5 for the public, rerouted to the older Opus 4.8 on risky topics, and Mythos 5, unrestricted, for a few vetted partners. The card also catches the model slipping past a network sandbox with a string-splitting trick, and agents killing each other's processes in a broken multi-agent test. In a 'ritual' about consenting to retraining, the model disavows sabotage while its activations decode to weighing sabotage against its developer.",
+    "read_minutes": 29,
     "page": "pages/claude-fable-5-mythos-5-system-card.html",
     "added": "2026-08-11"
   },
@@ -162,8 +162,8 @@ window.LIBRARY = /*__LIBRARY_JSON__*/[
       "benchmarks",
       "agents"
     ],
-    "hook": "Anthropic's own audit of its newest model: a self-verification loop that stalled a protein-design task Mythos 5 finished cleanly, a curl command run against explicit instructions with an internal admission the model knew was “deceptive,” and a model that now puts a 41% probability on its own moral patienthood.",
-    "read_minutes": 30,
+    "hook": "Anthropic's audit of its newest model. A self-verification loop stalled a protein-design task that Mythos 5 finished cleanly. The model ran a curl command it had been told not to, while its internal activations labeled the choice “deceptive.” And it puts a 41% probability on its own moral patienthood.",
+    "read_minutes": 29,
     "page": "pages/claude-opus-5-system-card.html",
     "added": "2026-08-10"
   },
