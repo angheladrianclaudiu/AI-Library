@@ -1547,3 +1547,25 @@ splits:**
   page.
 - deputydev: "genuinely helpful" was trimmed to "helpful". If that is the survey item's own
   wording, it should go back.
+
+## Session 20: plain-English style pass, third batch (no new ingest)
+
+The owner chose two pages and skipped `situational-awareness`.
+
+| page | em-dashes per 1k words, before → after | average sentence, before → after |
+|---|---|---|
+| context-engineering-survey | 11.6 → 0.2 | 20.6 → 13.8 words |
+| slopcodebench | 12.4 → 0 | 18.4 → 14.2 words |
+
+The method from sessions 18–19 held: recover, freeze, script the rewrite, diff the numbers. No
+meaning drift needed reverting this time. New lessons:
+
+- **Lists flatter the sentence-length metric,** because each item counts as a sentence. Report
+  how many lists were added next to the average.
+- **"The caption" became ambiguous after a split** on a page where both the page and the paper
+  have a caption for the same figure. Name which one.
+- **Parallel `verify_page.py` runs need separate ports.** Two agents on neighbouring ports timed
+  out on navigation.
+- **A style pass can carry a craft fix when verify flags it.** slopcodebench's five bibliography
+  entries had never been cited (two TASKS items). The pass added one inline citation each, at a
+  sentence the reference supports. Each placement was checked by hand.
