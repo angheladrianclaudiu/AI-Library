@@ -638,6 +638,7 @@ content = {
     "hook": hook,
     "tldr": tldr,
     "source_url": "https://arxiv.org/abs/2509.19708",
+    "added": "2026-08-15",
     "sections": sections,
 }
 

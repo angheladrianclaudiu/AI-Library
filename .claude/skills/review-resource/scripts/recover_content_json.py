@@ -48,6 +48,8 @@ REPO = Path(__file__).resolve().parents[4]
 ADD_RESOURCE = REPO / ".claude" / "skills" / "add-resource" / "scripts"
 sys.path.insert(0, str(ADD_RESOURCE))
 from common import DATA, INBOX, PAGES  # noqa: E402
+import make_page  # noqa: E402
+from datetime import date  # noqa: E402
 
 
 SECTION_RE = re.compile(
@@ -76,12 +78,15 @@ def recover_tldr(page: str) -> list[str]:
         return []
     out, escaped = [], False
     for inner in re.findall(r"<p>(.*?)</p>", block.group(1), re.S):
-        if re.search(r"<[a-zA-Z/]", inner):
+        plain = html_mod.unescape(inner)
+        if re.search(r"<[a-zA-Z/]", inner) or html_mod.escape(plain, quote=True) != inner:
+            # Real tags, or raw characters make_page would have escaped (an
+            # apostrophe, say): it was passed through as HTML.
             out.append(f"<p>{inner}</p>")
         else:
             if re.search(r"&lt;[a-zA-Z/]", inner):
                 escaped = True
-            out.append(html_mod.unescape(inner))
+            out.append(plain)
     if escaped:
         print(
             "\n  !! The 'In short' block contains ESCAPED markup — the page is\n"
@@ -140,6 +145,28 @@ def recover(slug: str) -> dict:
     }
     if entry.get("pdf"):
         content["pdf"] = entry["pdf"]
+
+    # A page can override the colophon's lead and note and ship page-scoped
+    # scripts; none of that is in library.json, so it has to come off the page.
+    # Passed back as <p>…</p> so make_page.py emits it verbatim.
+    footer = re.search(r'<footer class="colophon">\n(.*?)\n  </footer>', page, re.S)
+    if footer:
+        paras = [p.strip() for p in footer.group(1).split("\n") if p.strip()]
+        paras = [p for p in paras if 'href="../index.html"' not in p]
+        if paras:
+            added = entry.get("added")
+            stamp = date.fromisoformat(added).strftime("%d %B %Y") if added else None
+            lead = paras[0].replace(stamp, "{{ADDED}}") if stamp else paras[0]
+            if lead != "<p>" + make_page.esc(make_page.COLOPHON_LEAD_DEFAULT) + "</p>":
+                content["colophon_lead"] = lead
+            rtype = content["type"]
+            note = make_page.COLOPHON_NOTES.get(rtype, make_page.COLOPHON_NOTES["default"])
+            if paras[1:] != ["<p>" + make_page.esc(note) + "</p>"]:
+                content["colophon_note"] = paras[1:]
+    tail = page.split('<script src="../assets/app.js"></script>', 1)
+    scripts = re.findall(r'<script src="\.\./([^"]+)"></script>', tail[1]) if len(tail) == 2 else []
+    if scripts:
+        content["scripts"] = scripts
     if extras:
         content["extra_links"] = extras
     return content
